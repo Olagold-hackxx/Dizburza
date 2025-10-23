@@ -6,6 +6,8 @@ import { ConnectButton, darkTheme, useActiveAccount } from "thirdweb/react";
 import type { Account } from "thirdweb/wallets";
 import { useChainSwitch } from "@/hooks/useChainSwitch";
 import { baseSepolia } from "thirdweb/chains";
+import { getBasename } from "@superdevfavour/basename";
+import { Address } from "viem";
 
 interface ConnectWalletProps {
   onConnect?: () => void;
@@ -21,16 +23,18 @@ const ConnectWallet = ({
   const [prevAccount, setPrevAccount] = useState<Account | undefined>(
     undefined
   );
+  const [basename, setBasename] = useState<string | null>(null);
+  const [isLoadingBasename, setIsLoadingBasename] = useState(false);
   const { isOnCorrectChain, switchToBaseSepolia } = useChainSwitch();
 
   const origin =
     typeof window !== "undefined"
       ? window.location.origin
-      : "https://dehug.vercel.app";
+      : "https://naira-rolls.vercel.app/";
 
   const metadata = {
-    name: "DeHug",
-    description: "Decentralized Machine Learning Hub",
+    name: "Naira Rolls",
+    description: "Enterprise Payroll Powered by Web3",
     url: origin,
     icons: ["https://assets.reown.com/reown-profile-pic.png"],
   };
@@ -38,6 +42,29 @@ const ConnectWallet = ({
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Fetch Basename for connected wallet
+  useEffect(() => {
+    const fetchBasename = async () => {
+      if (!account?.address) {
+        setBasename(null);
+        return;
+      }
+
+      try {
+        setIsLoadingBasename(true);
+        const name = await getBasename(account.address as Address);
+        setBasename(name || null);
+      } catch (error) {
+        console.log("No Basename found or error fetching:", error);
+        setBasename(null);
+      } finally {
+        setIsLoadingBasename(false);
+      }
+    };
+
+    fetchBasename();
+  }, [account?.address]);
 
   useEffect(() => {
     if (account && !prevAccount && onConnect) {
@@ -58,6 +85,20 @@ const ConnectWallet = ({
     }
   }, [account, isOnCorrectChain, switchToBaseSepolia]);
 
+  // Format display name: Basename or shortened address
+  const getDisplayName = () => {
+    if (isLoadingBasename && account) {
+      return "Loading...";
+    }
+    if (basename) {
+      return basename;
+    }
+    if (account?.address) {
+      return `${account.address.slice(0, 6)}...${account.address.slice(-4)}`;
+    }
+    return label;
+  };
+
   if (!mounted) return null;
 
   return (
@@ -67,7 +108,7 @@ const ConnectWallet = ({
           client={thirdwebClient}
           appMetadata={metadata}
           connectButton={{
-            label,
+            label: account ? getDisplayName() : label,
             style: {
               color: "white",
               height: "32px",
