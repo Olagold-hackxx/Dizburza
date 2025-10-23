@@ -20,6 +20,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useDisconnect, useActiveWallet } from "thirdweb/react";
 import ConnectWallet from '../ConnectWallet';
+import { useEffect, useState } from 'react';
+import { getBasename } from "@superdevfavour/basename";
+import { Address } from "viem";
 
 const menuItems = [
   { title: 'Dashboard', url: '/dashboard', icon: Home },
@@ -31,12 +34,48 @@ const menuItems = [
 ]
 
 export function AppSidebar() {
-  const pathname = usePathname()
-  const { organization, user } = useAppStore()
+  const pathname = usePathname();
+  const { organization, user } = useAppStore();
   const { account, isConnected } = useAccount();
   const { disconnect } = useDisconnect();
   const wallet = useActiveWallet();
-  
+  const [basename, setBasename] = useState<string | null>(null);
+  const [isLoadingBasename, setIsLoadingBasename] = useState(false);
+
+  // Fetch Basename for connected wallet
+  useEffect(() => {
+    const fetchBasename = async () => {
+      if (!account?.address) {
+        setBasename(null);
+        return;
+      }
+
+      try {
+        setIsLoadingBasename(true);
+        const name = await getBasename(account.address as Address);
+        setBasename(name || null);
+      } catch (error) {
+        console.log("No Basename found or error fetching:", error);
+        setBasename(null);
+      } finally {
+        setIsLoadingBasename(false);
+      }
+    };
+
+    fetchBasename();
+  }, [account?.address]);
+
+  // Format display name: Basename or shortened address
+  const getDisplayName = () => {
+    if (isLoadingBasename && account) {
+      return "Loading...";
+    }
+    if (basename) {
+      return basename;
+    } else if (account?.address) {
+      return `${account.address.slice(0, 6)}...${account.address.slice(-4)}`;
+    }
+  };
 
   return (
     <Sidebar>
@@ -78,9 +117,7 @@ export function AppSidebar() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-sm text-slate-300">
                 <Wallet className="h-4 w-4" />
-                <span className="truncate">
-                  {account?.address.slice(0, 6)}...{account?.address.slice(-4)}
-                </span>
+                <span className="truncate">{getDisplayName()}</span>
               </div>
               <Button
                 variant="outline"
@@ -92,7 +129,7 @@ export function AppSidebar() {
               </Button>
             </div>
           ) : (
-            <div className='flex justify-center'>
+            <div className="flex justify-center">
               <ConnectWallet />
             </div>
           )}

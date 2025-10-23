@@ -36,6 +36,8 @@ import {
 } from "lucide-react"
 import ConnectWallet from "@/components/ConnectWallet"
 import { useDisconnect, useActiveWallet } from "thirdweb/react";
+import { Address } from "viem"
+import { getBasename } from "@superdevfavour/basename"
 
 function OrganizationRegistrationForm({ onComplete }: { onComplete: () => void }) {
   const [formData, setFormData] = useState({
@@ -162,6 +164,43 @@ export default function LandingPage() {
   const [showRegistration, setShowRegistration] = useState(false)
   const wallet = useActiveWallet();
   const { disconnect } = useDisconnect();
+  const [basename, setBasename] = useState<string | null>(null);
+  const [isLoadingBasename, setIsLoadingBasename] = useState(false);
+
+  // Fetch Basename for connected wallet
+  useEffect(() => {
+    const fetchBasename = async () => {
+      if (!account?.address) {
+        setBasename(null);
+        return;
+      }
+
+      try {
+        setIsLoadingBasename(true);
+        const name = await getBasename(account.address as Address);
+        setBasename(name || null);
+      } catch (error) {
+        console.log("No Basename found or error fetching:", error);
+        setBasename(null);
+      } finally {
+        setIsLoadingBasename(false);
+      }
+    };
+
+    fetchBasename();
+  }, [account?.address]);
+
+  // Format display name: Basename or shortened address
+  const getDisplayName = () => {
+    if (isLoadingBasename && account) {
+      return "Loading...";
+    }
+    if (basename) {
+      return basename;
+    } else if (account?.address) {
+      return `${account.address.slice(0, 6)}...${account.address.slice(-4)}`;
+    }
+  };
 
   useEffect(() => {
     if (account) {
@@ -225,10 +264,7 @@ export default function LandingPage() {
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-2 text-sm text-slate-300">
                     <Wallet className="h-4 w-4" />
-                    <span className="truncate">
-                      {account?.address.slice(0, 6)}...
-                      {account?.address.slice(-4)}
-                    </span>
+                    <span className="truncate">{getDisplayName()}</span>
                   </div>
                   <Button
                     variant="outline"
