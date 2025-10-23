@@ -1,5 +1,6 @@
 # NairaRolls - Enterprise Web3 Payroll Management
 
+
 <div align="center">
   <img src="/placeholder.svg?height=120&width=120" alt="NairaRolls Logo" width="120" height="120">
   
