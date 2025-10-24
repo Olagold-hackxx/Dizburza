@@ -1,8 +1,7 @@
-# NairaRolls - Enterprise Web3 Payroll Management
-
+# Dizburza - Enterprise Web3 Payroll Management
 
 <div align="center">
-  <img src="/placeholder.svg?height=120&width=120" alt="NairaRolls Logo" width="120" height="120">
+  <img src="/placeholder.svg?height=120&width=120" alt="Dizburza Logo" width="120" height="120">
   
   **Secure, compliant, and transparent payroll management using MPC wallet technology and cNGN stablecoin.**
 
@@ -16,7 +15,7 @@
 
 ## 🚀 Overview
 
-NairaRolls is an enterprise-grade payroll management platform that leverages Web3 technology to provide secure, transparent, and efficient payroll processing. Built with Multi-Party Computation (MPC) wallet technology and integrated with cNGN stablecoin, it offers unparalleled security and compliance for organizations across Nigeria and beyond.
+Dizburza is an enterprise-grade payroll management platform that leverages Web3 technology to provide secure, transparent, and efficient payroll processing. Built with Multi-Party Computation (MPC) wallet technology and integrated with cNGN stablecoin, it offers unparalleled security and compliance for organizations across Nigeria and beyond.
 
 ### Key Benefits
 
@@ -76,8 +75,8 @@ NairaRolls is an enterprise-grade payroll management platform that leverages Web
 
 1. **Clone the repository**
    \`\`\`bash
-   git clone https://github.com/your-org/nairarolls-frontend.git
-   cd nairarolls-frontend
+   git clone https://github.com/your-org/dizburza-frontend.git
+   cd dizburza-frontend
    \`\`\`
 
 2. **Install dependencies**
@@ -112,7 +111,7 @@ NairaRolls is an enterprise-grade payroll management platform that leverages Web
 ## 🏗 Project Structure
 
 \`\`\`
-nairarolls-frontend/
+dizburza-frontend/
 ├── app/                          # Next.js App Router
 │   ├── (dashboard)/             # Dashboard layout group
 │   │   ├── dashboard/           # Main dashboard
@@ -252,8 +251,8 @@ npm run start
 
 ### Docker
 \`\`\`bash
-docker build -t nairarolls-frontend .
-docker run -p 3000:3000 nairarolls-frontend
+docker build -t dizburza-frontend .
+docker run -p 3000:3000 dizburza-frontend
 \`\`\`
 
 ## 🔐 Security
@@ -308,19 +307,19 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🆘 Support
 
 ### Documentation
-- [API Documentation](https://docs.nairarolls.com)
-- [User Guide](https://help.nairarolls.com)
-- [Developer Resources](https://dev.nairarolls.com)
+- [API Documentation](https://docs.dizburza.com)
+- [User Guide](https://help.dizburza.com)
+- [Developer Resources](https://dev.dizburza.com)
 
 ### Community
-- [Discord Community](https://discord.gg/nairarolls)
-- [GitHub Discussions](https://github.com/nairarolls/frontend/discussions)
-- [Twitter](https://twitter.com/nairarolls)
+- [Discord Community](https://discord.gg/dizburza)
+- [GitHub Discussions](https://github.com/dizburza/frontend/discussions)
+- [Twitter](https://twitter.com/dizburza)
 
 ### Enterprise Support
 For enterprise support and custom implementations:
-- Email: enterprise@nairarolls.com
-- Schedule a demo: [calendly.com/nairarolls](https://calendly.com/nairarolls)
+- Email: enterprise@dizburza.com
+- Schedule a demo: [calendly.com/dizburza](https://calendly.com/dizburza)
 
 ## 🗺 Roadmap
 
@@ -345,11 +344,11 @@ For enterprise support and custom implementations:
 ---
 
 <div align="center">
-  <p>Built with ❤️ by the NairaRolls team</p>
+  <p>Built with ❤️ by the Dizburza team</p>
   <p>
-    <a href="https://nairarolls.com">Website</a> •
-    <a href="https://docs.nairarolls.com">Documentation</a> •
-    <a href="https://twitter.com/nairarolls">Twitter</a> •
-    <a href="https://discord.gg/nairarolls">Discord</a>
+    <a href="https://dizburza.com">Website</a> •
+    <a href="https://docs.dizburza.com">Documentation</a> •
+    <a href="https://twitter.com/dizburza">Twitter</a> •
+    <a href="https://discord.gg/dizburza">Discord</a>
   </p>
 </div>

@@ -228,7 +228,7 @@ export default function LandingPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Building2 className="h-8 w-8 text-primary" />
-              <span className="text-xl font-bold text-white">NairaRolls</span>
+              <span className="text-xl font-bold text-white">Dizburza</span>
               <Badge className="ml-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white border-0">
                 Enterprise
               </Badge>
@@ -626,7 +626,7 @@ export default function LandingPage() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 text-slate-900 dark:text-white">
-              Why Choose NairaRolls?
+              Why Choose Dizburza?
             </h2>
             <p className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
               Measurable benefits that transform your payroll operations
@@ -674,7 +674,7 @@ export default function LandingPage() {
             </h2>
             <p className="text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
               From startups to government agencies, see how different
-              organizations use NairaRolls
+              organizations use Dizburza
             </p>
           </div>
 
@@ -829,7 +829,7 @@ export default function LandingPage() {
             Ready to Transform Your Payroll?
           </h2>
           <p className="text-xl text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
-            Join hundreds of organizations already using NairaRolls for secure,
+            Join hundreds of organizations already using Dizburza for secure,
             compliant, and efficient payroll management.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -866,7 +866,7 @@ export default function LandingPage() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <Building2 className="h-6 w-6 text-primary" />
-                <span className="text-lg font-bold text-white">NairaRolls</span>
+                <span className="text-lg font-bold text-white">Dizburza</span>
               </div>
               <p className="text-sm text-gray-400 mb-4">
                 Enterprise payroll management powered by Web3 technology and
@@ -1005,7 +1005,7 @@ export default function LandingPage() {
 
           <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
             <p className="text-sm text-gray-400">
-              © 2024 NairaRolls. All rights reserved.
+              © 2024 Dizburza. All rights reserved.
             </p>
             <div className="flex items-center gap-4 mt-4 md:mt-0">
               <span className="text-sm text-gray-400">Powered by</span>
@@ -1137,7 +1137,7 @@ const testimonials = [
     name: "Sarah Johnson",
     role: "CFO, TechCorp Nigeria",
     content:
-      "NairaRolls transformed our payroll process. What used to take 3 days now happens in minutes, with complete security and transparency.",
+      "Dizburza transformed our payroll process. What used to take 3 days now happens in minutes, with complete security and transparency.",
     rating: 5,
   },
   {

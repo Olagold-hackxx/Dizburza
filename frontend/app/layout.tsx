@@ -9,7 +9,7 @@ import { ThirdwebProvider } from "thirdweb/react";
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'NairaRolls - Web3 Payroll Management',
+  title: 'Dizburza - Web3 Payroll Management',
   description: 'Enterprise payroll management with cNGN and multisig approvals',
 }
 

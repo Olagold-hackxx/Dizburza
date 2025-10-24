@@ -83,7 +83,7 @@ export function AppSidebar() {
         <div className="flex items-center gap-2">
           <Building2 className="h-8 w-8 text-primary" />
           <div>
-            <h2 className="text-lg font-semibold text-white">NairaRolls</h2>
+            <h2 className="text-lg font-semibold text-white">Dizburza</h2>
             <p className="text-sm text-slate-400">
               {organization?.name || "No Organization"}
             </p>
