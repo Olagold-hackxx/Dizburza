@@ -83,7 +83,7 @@ export default function LoginPage() {
           <div className="flex items-center gap-3 mb-8">
             <Building2 className="h-10 w-10" />
             <div>
-              <h1 className="text-2xl font-bold">NairaRolls</h1>
+              <h1 className="text-2xl font-bold">Dizburza</h1>
               <Badge variant="secondary" className="mt-1">
                 Enterprise
               </Badge>
@@ -129,7 +129,7 @@ export default function LoginPage() {
             </Link>
             <h1 className="text-2xl font-bold dark:text-white">Welcome back</h1>
             <p className="text-muted-foreground mt-2">
-              Sign in to your NairaRolls account
+              Sign in to your Dizburza account
             </p>
           </div>
 

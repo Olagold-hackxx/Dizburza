@@ -341,7 +341,7 @@ export const useAppStore = create<AppState>()(
         }),
     }),
     {
-      name: "nairarolls-storage",
+      name: "dizburza-storage",
       partialize: (state) => ({
         user: state.user,
         organization: state.organization,
