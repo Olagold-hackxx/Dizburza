@@ -43,6 +43,7 @@ import { useIsBatchExecutable } from "@/hooks/ContractHooks/useIsBatchExecutable
 import { useGetBatchDetails } from "@/hooks/ContractHooks/useGetBatchDetails";
 import { is } from "zod/v4/locales";
 import { useExecuteBatchPayroll } from "@/hooks/ContractHooks/useExecuteBatchPayroll";
+import { formatUnits } from "ethers";
 
 interface RejectionDialogProps {
   batchId: string;
@@ -291,9 +292,15 @@ function ViewDetailsDialog({
                 </p>
                 <p className="text-xl font-bold">
                   ₦
-                  {batch.amounts
-                    ?.reduce((sum: number, amount: number) => sum + Number(amount), 0)
-                    .toLocaleString() || "0"}
+                  {Number.parseInt(
+                    formatUnits(
+                      batch.amounts?.reduce(
+                        (sum: number, amount: number) => sum + Number(amount),
+                        0
+                      ),
+                      6
+                    )
+                  ).toLocaleString("en-US") || "0"}
                 </p>
               </div>
               <div className="text-center p-4 bg-muted rounded-lg">
@@ -313,14 +320,16 @@ function ViewDetailsDialog({
                 <p className="text-xl font-bold">
                   ₦
                   {batch.amounts && batch.recipients?.length
-                    ? (
-                        batch.amounts.reduce(
-                          (sum: number, amount: number) => sum + Number(amount),
-                          0
-                        ) / batch.recipients.length
-                      ).toLocaleString(undefined, {
-                        maximumFractionDigits: 0,
-                      })
+                    ? Number.parseInt(
+                        formatUnits(
+                          batch.amounts.reduce(
+                            (sum: number, amount: number) =>
+                              sum + Number(amount),
+                            0
+                          ) / batch.recipients.length,
+                          6
+                        )
+                      ).toLocaleString("en-US")
                     : "0"}
                 </p>
               </div>
@@ -411,7 +420,9 @@ function ViewDetailsDialog({
                       <div className="text-right">
                         <p className="text-sm font-medium">
                           ₦
-                          {Number(batch.amounts?.[index] || 0).toLocaleString()}
+                          {Number.parseInt(
+                            formatUnits(batch.amounts?.[index], 6)
+                          ).toLocaleString("en-US")}
                         </p>
                       </div>
                     </div>
@@ -495,12 +506,17 @@ function BatchItem({
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <DollarSign className="h-4 w-4 text-muted-foreground" />
           <span className="text-sm">
             ₦
-            {batch.amounts
-              ?.reduce((sum: number, amount: number) => sum + Number(amount), 0)
-            }
+            {Number.parseInt(
+              formatUnits(
+                batch.amounts?.reduce(
+                  (sum: number, amount: number) => sum + Number(amount),
+                  0
+                ),
+                6
+              )
+            ).toLocaleString("en-US")}
           </span>
         </div>
       </div>
@@ -784,7 +800,10 @@ export default function ApprovalsPage() {
                     <div className="flex items-center gap-2">
                       <DollarSign className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm">
-                        ₦{Number.parseFloat(batch.totalAmount).toLocaleString()}
+                        ₦
+                        {Number.parseFloat(batch.totalAmount).toLocaleString(
+                          "en-US"
+                        )}
                       </span>
                     </div>
                   </div>
@@ -850,7 +869,9 @@ export default function ApprovalsPage() {
                       </h3>
                       <p className="text-sm text-muted-foreground">
                         {batch.employeeCount} employees • ₦
-                        {Number.parseFloat(batch.totalAmount).toLocaleString()}
+                        {Number.parseFloat(batch.totalAmount).toLocaleString(
+                          "en-US"
+                        )}
                       </p>
                     </div>
                     <div className="flex items-center gap-2">
